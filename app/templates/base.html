@@ -9,7 +9,7 @@
 <body>
     <div class="container">
         <nav>
-            <a href="{{ url_for('tasks.index') }}" class="nav-brand">Task Manager</a>
+            <a href="{{ url_for('tasks.index') }}" class="nav-brand"><strong>Task Manager</strong></a>
             <div class="nav-links">
                 {% if current_user.is_authenticated %}
                     <span>Hi, {{ current_user.username }}</span>
