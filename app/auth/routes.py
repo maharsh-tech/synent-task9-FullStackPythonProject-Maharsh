@@ -10,15 +10,15 @@ auth = Blueprint("auth", __name__, url_prefix="/auth")
 @auth.route("/register", methods=["GET", "POST"])
 def register():
     if request.method == "POST":
-        username = request.form.get("username", "")
-        password = request.form.get("password", "")
-        confirm = request.form.get("confirm", "")
+        username = request.form.get("username", "").strip()
+        password = request.form.get("password", "").strip()
+        confirm = request.form.get("confirm", "").strip()
 
         error = None
         if not username:
-            error = "username is required"
+            error = "username cannot be empty"
         elif not password:
-            error = "password is required"
+            error = "password cannot be empty"
         elif password != confirm:
             error = "passwords do not match"
 
