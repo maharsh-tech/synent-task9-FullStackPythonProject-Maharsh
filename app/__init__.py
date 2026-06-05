@@ -1,4 +1,4 @@
-from flask import Flask
+from flask import Flask, redirect, url_for
 from flask_login import LoginManager
 from config import Config
 
@@ -19,5 +19,12 @@ def create_app():
     @login_manager.user_loader
     def load_user(user_id):
         return User.get(int(user_id))
+
+    from app.auth.routes import auth
+    app.register_blueprint(auth)
+
+    @app.route("/")
+    def index():
+        return redirect(url_for("tasks.index"))
 
     return app
