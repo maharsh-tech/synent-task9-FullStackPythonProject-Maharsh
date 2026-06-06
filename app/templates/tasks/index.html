@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="task-header">
+    <h2>My Tasks</h2>
+    <a href="{{ url_for('tasks.new') }}" class="btn-link">New Task</a>
+</div>
+
+<div class="filter-bar">
+    <a href="{{ url_for('tasks.index') }}" class="{% if not current_filter %}active{% endif %}">All</a>
+    <a href="{{ url_for('tasks.index', status='pending') }}" class="{% if current_filter == 'pending' %}active{% endif %}">Pending</a>
+    <a href="{{ url_for('tasks.index', status='done') }}" class="{% if current_filter == 'done' %}active{% endif %}">Done</a>
+</div>
+
+{% if tasks %}
+<ul class="task-list">
+    {% for task in tasks %}
+    <li class="task-row">
+        <div class="task-info">
+            <span class="task-title">{{ task.title }}</span>
+            <span class="badge-{{ task.status }}">{{ task.status }}</span>
+        </div>
+        <div class="task-actions">
+            <a href="{{ url_for('tasks.edit', task_id=task.id) }}">Edit</a>
+            <form method="POST" action="{{ url_for('tasks.toggle', task_id=task.id) }}" style="display:inline">
+                <button type="submit" class="btn-small">Toggle</button>
+            </form>
+            <form method="POST" action="{{ url_for('tasks.delete', task_id=task.id) }}" style="display:inline">
+                <button type="submit" class="btn-small btn-danger">Delete</button>
+            </form>
+        </div>
+    </li>
+    {% endfor %}
+</ul>
+{% else %}
+<p>No tasks yet. <a href="{{ url_for('tasks.new') }}">Add one</a></p>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>New Task</h2>
+<form method="POST">
+    <label for="title">Title</label>
+    <input type="text" id="title" name="title" required>
+    <label for="description">Description</label>
+    <textarea id="description" name="description" rows="4"></textarea>
+    <div class="form-actions">
+        <button type="submit">Add Task</button>
+        <a href="{{ url_for('tasks.index') }}" class="btn-link">Cancel</a>
+    </div>
+</form>
+{% endblock %}
