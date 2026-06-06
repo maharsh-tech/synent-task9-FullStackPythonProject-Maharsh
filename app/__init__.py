@@ -23,6 +23,9 @@ def create_app():
     from app.auth.routes import auth
     app.register_blueprint(auth)
 
+    from app.tasks.routes import tasks
+    app.register_blueprint(tasks)
+
     @app.route("/")
     def index():
         return redirect(url_for("tasks.index"))
