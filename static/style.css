@@ -1,1 +1,87 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
 
+body {
+    font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+    background: #fff;
+    color: #222;
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+.container { max-width: 720px; margin: 0 auto; padding: 0 16px; }
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 0;
+    border-bottom: 1px solid #ddd;
+}
+
+nav a, .nav-links span { text-decoration: none; color: #333; margin-left: 12px; }
+.nav-brand { margin-left: 0; font-weight: bold; }
+
+h2 { margin: 24px 0 16px; }
+
+label { display: block; margin-bottom: 4px; font-weight: bold; }
+
+input[type="text"],
+input[type="password"],
+textarea,
+select {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 3px;
+    margin-bottom: 12px;
+    font-size: 14px;
+}
+
+button, .btn-link {
+    padding: 8px 16px;
+    background: #333;
+    color: #fff;
+    border: none;
+    border-radius: 3px;
+    cursor: pointer;
+    text-decoration: none;
+    font-size: 14px;
+    display: inline-block;
+}
+
+.btn-small { padding: 4px 10px; font-size: 13px; }
+.btn-danger { background: #c0392b; }
+.btn-link { background: #333; color: #fff; }
+
+.form-actions { margin-top: 8px; }
+.form-actions a { margin-left: 8px; }
+
+.flash { padding: 10px; margin: 12px 0; border-left: 4px solid; }
+.flash-error { border-color: #e74c3c; background: #fdf3f2; }
+.flash-success { border-color: #27ae60; background: #f2fdf5; }
+
+.badge-pending {
+    background: #fff3cd; color: #856404;
+    padding: 2px 8px; border-radius: 10px; font-size: 12px;
+}
+.badge-done {
+    background: #d4edda; color: #155724;
+    padding: 2px 8px; border-radius: 10px; font-size: 12px;
+}
+
+.filter-bar { margin-bottom: 16px; }
+.filter-bar a { margin-right: 12px; color: #333; text-decoration: none; }
+.filter-bar a.active { font-weight: bold; text-decoration: underline; }
+
+.task-header { display: flex; justify-content: space-between; align-items: center; }
+.task-list { list-style: none; }
+.task-row { padding: 10px 0; border-bottom: 1px solid #eee; display: flex; justify-content: space-between; align-items: center; }
+.task-info { display: flex; align-items: center; gap: 8px; }
+.task-actions { display: flex; align-items: center; gap: 6px; }
+.task-actions a { color: #333; font-size: 13px; }
+
+@media (max-width: 480px) {
+    nav { flex-direction: column; gap: 8px; }
+    .task-row { flex-direction: column; align-items: flex-start; gap: 6px; }
+    button, .btn-link { width: 100%; text-align: center; }
+}
