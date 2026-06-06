@@ -43,6 +43,7 @@ def new():
             (current_user.id, title, description),
         )
         db.commit()
+        flash("Task added.", "success")
         return redirect(url_for("tasks.index"))
 
     return render_template("tasks/new.html")
